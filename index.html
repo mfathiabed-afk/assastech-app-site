@@ -30,11 +30,12 @@ footer{background:#061f3d;color:#c8d9e8;padding:42px 0 22px}.foot{display:grid;g
 @media(max-width:850px){.visual{padding:12px 28px 12px 45px}.float.a{left:0;top:35px}.float.b{right:0;bottom:35px}nav{gap:10px}nav a{display:none}.hero-grid{grid-template-columns:1fr;padding:52px 0}.visual{min-height:390px}.trustrow{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.gallerygrid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.wrap{width:calc(100% - 28px)}.nav{min-height:66px}.brand{font-size:18px}.brand img{width:40px;height:40px}.hero-grid{padding:40px 0}.hero p{font-size:15px}.visual{min-height:380px;padding:28px 14px}.device{width:220px}.float.a{top:12px;left:0;max-width:150px}.float.b{bottom:12px;right:0;max-width:150px}section{padding:60px 0}.cards,.showcase{grid-template-columns:1fr}.showcase:nth-child(even) .screen{order:0}.screen{min-height:300px}.screen img{height:330px}.copy{padding:8px 5px}.copy h3{font-size:23px}.gallerygrid{grid-template-columns:repeat(2,1fr)}.gallerycard img{height:220px}.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}.cta h2{font-size:25px}}
 </style>
-<link rel="stylesheet" href="assastech-design-system.css?v=20261217-nav1">
+<link rel="stylesheet" href="assastech-design-system.css?v=20261217-menu1">
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="./"><img src="images/assastech-logo.webp.png" alt="AssasTech ITS logo"><span>AssasTech ITS<small>IT SERVICES & SUPPORT</small></span></a>
+<button class="at-mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMobileMenu(this)"><span class="at-menu-icon" aria-hidden="true">☰</span></button>
 <nav><a href="https://assastech.net/" target="_blank" rel="noopener">AssasTech ITS</a><a href="#services"><span class="en">Services</span><span class="ar">الخدمات</span></a><a href="#packages"><span class="en">Packages</span><span class="ar">الباقات</span></a><a href="#screens"><span class="en">App Screens</span><span class="ar">صور التطبيق</span></a><a href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a><button class="lang" onclick="toggleLang()">العربية</button></nav>
 </div></header>
 <div class="hero"><div class="wrap hero-grid"><div>
@@ -80,4 +81,28 @@ footer{background:#061f3d;color:#c8d9e8;padding:42px 0 22px}.foot{display:grid;g
 <script>
 function toggleLang(){var h=document.documentElement;var en=h.lang!=="en";h.lang=en?"en":"ar";h.dir=en?"ltr":"rtl";document.querySelector(".lang").textContent=en?"العربية":"English";}
 </script>
+
+<script>
+function toggleMobileMenu(button) {
+  const header = button.closest('header');
+  if (!header) return;
+  const isOpen = header.classList.toggle('mobile-menu-open');
+  button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  button.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  const icon = button.querySelector('.at-menu-icon');
+  if (icon) icon.textContent = isOpen ? '×' : '☰';
+}
+document.addEventListener('click', function(event) {
+  const link = event.target.closest('header.mobile-menu-open nav a');
+  if (!link) return;
+  const header = link.closest('header');
+  const button = header && header.querySelector('.at-mobile-menu-toggle');
+  if (button) toggleMobileMenu(button);
+});
+document.addEventListener('keydown', function(event) {
+  if (event.key !== 'Escape') return;
+  document.querySelectorAll('header.mobile-menu-open .at-mobile-menu-toggle').forEach(toggleMobileMenu);
+});
+</script>
+
 </body></html>
